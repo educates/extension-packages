@@ -1,7 +1,7 @@
 # helm
 
 [Helm](https://helm.sh/), the package manager for Kubernetes, `helm`,
-version 4.3.2, for linux/amd64 and linux/arm64.
+version 4.3.3, for linux/amd64 and linux/arm64.
 
 ## What it provides
 
@@ -17,7 +17,7 @@ archive also carries.
 The Educates workshop base image ships a `helm` of its own, whose version
 follows the Educates release. The platform puts a package's `bin` ahead of
 the image's programs on `PATH`, so with this package `helm` runs version
-4.3.2 whichever Educates release runs the workshop.
+4.3.3 whichever Educates release runs the workshop.
 
 ## Using it
 
@@ -29,7 +29,7 @@ spec:
   workshop:
     packages:
     - name: helm
-      image: ghcr.io/educates/extension-packages/helm:4.3.2
+      image: ghcr.io/educates/extension-packages/helm:4.3.3
 ```
 
 Installing a chart needs the session's access to Kubernetes, which a

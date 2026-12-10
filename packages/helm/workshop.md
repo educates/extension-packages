@@ -16,7 +16,7 @@ command: |-
 ```
 
 The first line should be `/opt/packages/helm/bin/helm`, the package's copy,
-and the second should report `Version:"v4.3.2"`.
+and the second should report `Version:"v4.3.3"`.
 
 Create a chart and check it, which needs no cluster:
 
