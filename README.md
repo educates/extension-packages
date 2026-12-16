@@ -19,6 +19,7 @@ with the `files` form.
 | [crane](packages/crane/README.md) | `ghcr.io/educates/extension-packages/crane:0.22.1` | The crane command line tool for container registries, with bash completion. |
 | [github](packages/github/README.md) | `ghcr.io/educates/extension-packages/github:2.106.0` | The GitHub command line tool, gh, with bash completion. |
 | [helm](packages/helm/README.md) | `ghcr.io/educates/extension-packages/helm:4.3.3` | The Helm package manager for Kubernetes, helm, with bash completion. |
+| [kagent](packages/kagent/README.md) | `ghcr.io/educates/extension-packages/kagent:1.0.2` | The kagent command line tool for AI agents on Kubernetes, kagent, with bash completion. |
 | [toolhive](packages/toolhive/README.md) | `ghcr.io/educates/extension-packages/toolhive:0.69.1` | The ToolHive command line tool for MCP servers, thv, with bash completion. |
 | [vcluster](packages/vcluster/README.md) | `ghcr.io/educates/extension-packages/vcluster:0.38.0` | The vCluster command line tool, vcluster, with bash completion. |
 | [vscode-java-tools](packages/vscode-java-tools/README.md) | `ghcr.io/educates/extension-packages/vscode-java-tools:0.31.2` | The Extension Pack for Java, with Java language support, debugging, testing, Maven and Gradle, for the workshop editor. |
