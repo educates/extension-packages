@@ -12,5 +12,5 @@ text: |-
 ```
 
 `package.sh try` prints the same command after it deploys the workshop.
-Under Docker, delete the workshop before running `package.sh try` again,
-since every workshop it deploys there takes the same port.
+Under Docker, running `package.sh try` again deletes this workshop and
+deploys the new one in its place.
