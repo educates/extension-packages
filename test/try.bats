@@ -238,8 +238,56 @@ EOF
   [ "$status" -eq 0 ]
   [ "$(recorded_deploys)" = "docker workshop deploy --file $dir" ]
   [ "$(tail -n 1 "$EDUCATES_CALLS")" = "docker workshop deploy --file $dir" ]
-  [[ "$(tail -n 2 "$EDUCATES_CALLS" | head -n 1)" == "workshop publish $dir"* ]]
+  [[ "$(grep -v '^docker workshop list$' "$EDUCATES_CALLS" | tail -n 2 | head -n 1)" == "workshop publish $dir"* ]]
   [ "${lines[${#lines[@]} - 1]}" = "To delete the workshop: educates docker workshop delete --file $dir" ]
+}
+
+@test "try first deletes the workshops an earlier try deployed under Docker, and no others" {
+  require_local_registry
+  stub_educates_deploy
+  local dir=$BATS_TEST_TMPDIR/workshop
+  local kept=$BATS_TEST_TMPDIR/kept mine=$BATS_TEST_TMPDIR/mine
+  # One try wrote to a temporary directory that is gone since, and one to
+  # the directory --output named. The others are not try's: one is named as
+  # if it were.
+  "$SCRIPT" try --no-deploy --output "$kept" hello
+  mkdir -p "$mine/resources"
+  printf 'metadata:\n  name: "try-mine"\n' > "$mine/resources/workshop.yaml"
+  cat > "$DOCKER_WORKSHOPS" <<EOF
+NAME                              URL                                      SOURCE                                                                    STATUS
+educates-cli--try-hello-1111111   http://workshop.127-0-0-1.nip.io:10081   file:///gone/extension-packages-try.a1B2c3/resources/workshop.yaml        Running
+educates-cli--try-hello-2222222   http://workshop.127-0-0-1.nip.io:10082   file://$kept/resources/workshop.yaml   Running
+educates-cli--try-mine-3333333    http://workshop.127-0-0-1.nip.io:10083   file://$mine/resources/workshop.yaml   Running
+educates-cli--lab-4444444         http://workshop.127-0-0-1.nip.io:10084   file:///gone/lab/resources/workshop.yaml                                  Running
+EOF
+  : > "$EDUCATES_CALLS"
+
+  run --separate-stderr "$SCRIPT" try --output "$dir" hello
+
+  [ "$status" -eq 0 ]
+  [[ "$(sed -n '/^workshop publish /,$p' "$EDUCATES_CALLS")" == "workshop publish $dir"*"
+docker workshop list
+docker workshop delete --name educates-cli--try-hello-1111111
+docker workshop delete --name educates-cli--try-hello-2222222
+docker workshop deploy --file $dir" ]]
+  [ "$(grep -c '^docker workshop delete ' "$EDUCATES_CALLS")" -eq 2 ]
+  [[ "$output" == *"Deleting educates-cli--try-hello-1111111, which an earlier try deployed."* ]]
+}
+
+@test "try deletes no Docker workshop with --cluster or --no-deploy" {
+  require_local_registry
+  stub_educates_deploy
+  cat > "$DOCKER_WORKSHOPS" <<EOF
+NAME                              URL                                      SOURCE                                                               STATUS
+educates-cli--try-hello-1111111   http://workshop.127-0-0-1.nip.io:10081   file:///gone/extension-packages-try.a1B2c3/resources/workshop.yaml   Running
+EOF
+
+  run "$SCRIPT" try --cluster --output "$BATS_TEST_TMPDIR/cluster" hello
+  [ "$status" -eq 0 ]
+  run "$SCRIPT" try --no-deploy --output "$BATS_TEST_TMPDIR/docker" hello
+  [ "$status" -eq 0 ]
+
+  ! grep '^docker workshop ' "$EDUCATES_CALLS"
 }
 
 @test "try deploys a workshop written to a relative --output by its absolute path" {

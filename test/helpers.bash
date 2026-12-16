@@ -77,19 +77,24 @@ require_local_registry() {
 }
 
 # Puts a stand-in for educates first on PATH, which records the arguments
-# of each call in $EDUCATES_CALLS, one call per line. It deploys nothing:
-# a docker or cluster workshop deploy is only recorded, and every other
-# command is passed to the real educates.
+# of each call in $EDUCATES_CALLS, one call per line. It deploys and deletes
+# nothing: a docker or cluster workshop deploy and a docker workshop delete
+# are only recorded, docker workshop list prints the file
+# $DOCKER_WORKSHOPS, empty unless a test writes it, and every other command
+# is passed to the real educates.
 stub_educates_deploy() {
   local real stub_dir=$BATS_TEST_TMPDIR/stub
   real=$(command -v educates)
   EDUCATES_CALLS=$BATS_TEST_TMPDIR/educates-calls
+  DOCKER_WORKSHOPS=$BATS_TEST_TMPDIR/docker-workshops
   mkdir -p "$stub_dir"
+  : > "$DOCKER_WORKSHOPS"
   cat > "$stub_dir/educates" <<EOF
 #!/bin/sh
 echo "\$*" >> '$EDUCATES_CALLS'
 case "\$1 \$2 \$3" in
-  "docker workshop deploy" | "cluster workshop deploy") exit 0 ;;
+  "docker workshop list") exec cat '$DOCKER_WORKSHOPS' ;;
+  "docker workshop deploy" | "docker workshop delete" | "cluster workshop deploy") exit 0 ;;
 esac
 exec '$real' "\$@"
 EOF

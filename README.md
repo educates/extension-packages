@@ -18,6 +18,7 @@ with the `files` form.
 | [chainloop](packages/chainloop/README.md) | `ghcr.io/educates/extension-packages/chainloop:1.138.0` | The Chainloop command line tool, chainloop, with bash completion. |
 | [crane](packages/crane/README.md) | `ghcr.io/educates/extension-packages/crane:0.22.1` | The crane command line tool for container registries, with bash completion. |
 | [github](packages/github/README.md) | `ghcr.io/educates/extension-packages/github:2.106.0` | The GitHub command line tool, gh, with bash completion. |
+| [goose](packages/goose/README.md) | `ghcr.io/educates/extension-packages/goose:1.63.0` | The goose command line AI agent, goose, with bash completion. |
 | [helm](packages/helm/README.md) | `ghcr.io/educates/extension-packages/helm:4.3.3` | The Helm package manager for Kubernetes, helm, with bash completion. |
 | [kagent](packages/kagent/README.md) | `ghcr.io/educates/extension-packages/kagent:1.0.2` | The kagent command line tool for AI agents on Kubernetes, kagent, with bash completion. |
 | [toolhive](packages/toolhive/README.md) | `ghcr.io/educates/extension-packages/toolhive:0.69.1` | The ToolHive command line tool for MCP servers, thv, with bash completion. |
@@ -118,17 +119,23 @@ It takes one or more packages, and:
 3. publishes the workshop's content to the local registry with
    `educates workshop publish`;
 4. deploys the workshop with `educates docker workshop deploy`, which
-   opens it in the browser, or, with `--cluster`, to the current cluster
-   with `educates cluster workshop deploy --open-browser`.
+   opens it in the browser, in place of any workshop an earlier `try` left
+   running under Docker, or, with `--cluster`, to the current cluster with
+   `educates cluster workshop deploy --open-browser`.
 
 Run `educates local registry deploy` first, to start the local registry.
 `try` prints where it wrote the workshop. `--no-deploy` stops before
 deploying, so that the workshop can be inspected, or kept as a starting
 point for a real one.
 
-A deployed workshop keeps running until it is deleted, and under Docker
-every workshop `try` deploys takes the same port, so delete one before
-trying packages again. The command that deletes it is
+Under Docker every workshop `try` deploys takes the same port, so `try`
+first deletes the one an earlier `try` deployed, whichever packages it was
+for, with everything in its home directory. It does so only once the new
+one is published, and it leaves every other workshop alone.
+`educates docker workshop list` gives the URL of the one running.
+
+A deployed workshop otherwise keeps running until it is deleted. The
+command that deletes it is
 `educates docker workshop delete --file DIR`, or
 `educates cluster workshop delete --file DIR` with `--cluster`, `DIR`
 being where `try` wrote the workshop. `try` prints it after deploying the

@@ -105,10 +105,11 @@ package image and the workshop's content image to the local registry at
    `--workshop-image` for a package that needs another image. The human
    works through the package's validation page and checks the first page's
    `Package <name>: image mount` line, then deletes the workshop with the
-   command its last page gives, which `try` also prints, before trying
-   again. A forced fetch, `--package-delivery fetch`, that fails with
-   `http: server gave HTTP response to HTTPS client` is the platform's
-   fetcher refusing the plain HTTP local registry, not the package.
+   command its last page gives, which `try` also prints. Running `try`
+   again replaces the workshop. A forced fetch, `--package-delivery
+   fetch`, that fails with `http: server gave HTTP response to HTTPS
+   client` is the platform's fetcher refusing the plain HTTP local
+   registry, not the package.
 
 The package is ready for a pull request when checks 1 to 5 pass and the
 human has seen check 6. Commit it as `feat(<name>): add the <name> package`
