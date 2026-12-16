@@ -18,6 +18,7 @@ with the `files` form.
 | [chainloop](packages/chainloop/README.md) | `ghcr.io/educates/extension-packages/chainloop:1.138.0` | The Chainloop command line tool, chainloop, with bash completion. |
 | [crane](packages/crane/README.md) | `ghcr.io/educates/extension-packages/crane:0.22.1` | The crane command line tool for container registries, with bash completion. |
 | [github](packages/github/README.md) | `ghcr.io/educates/extension-packages/github:2.106.0` | The GitHub command line tool, gh, with bash completion. |
+| [goose](packages/goose/README.md) | `ghcr.io/educates/extension-packages/goose:1.63.0` | The goose command line AI agent, goose, with bash completion. |
 | [helm](packages/helm/README.md) | `ghcr.io/educates/extension-packages/helm:4.3.3` | The Helm package manager for Kubernetes, helm, with bash completion. |
 | [kagent](packages/kagent/README.md) | `ghcr.io/educates/extension-packages/kagent:1.0.2` | The kagent command line tool for AI agents on Kubernetes, kagent, with bash completion. |
 | [toolhive](packages/toolhive/README.md) | `ghcr.io/educates/extension-packages/toolhive:0.69.1` | The ToolHive command line tool for MCP servers, thv, with bash completion. |
