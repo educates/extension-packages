@@ -14,7 +14,7 @@ command: |-
   kagent version --client
 ```
 
-It should print a line of JSON with `"kagent_version":"1.0.2"`.
+It should print a line of JSON with `"kagent_version":"1.1.0"`.
 
 ## Completion in a new terminal
 
