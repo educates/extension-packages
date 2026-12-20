@@ -1,5 +1,5 @@
 apiVersion: packages.educates.dev/v1alpha1
 kind: ExtensionPackage
 name: kagent
-version: 1.0.2
+version: 1.1.0
 description: The kagent command line tool for AI agents on Kubernetes, kagent, with bash completion.

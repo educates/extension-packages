@@ -1,7 +1,7 @@
 # kagent
 
 The [kagent](https://kagent.dev/) command line tool, `kagent`, version
-1.0.2, for linux/amd64 and linux/arm64. kagent builds, deploys and manages
+1.1.0, for linux/amd64 and linux/arm64. kagent builds, deploys and manages
 AI agents in Kubernetes.
 
 ## What it provides
@@ -25,7 +25,7 @@ spec:
   workshop:
     packages:
     - name: kagent
-      image: ghcr.io/educates/extension-packages/kagent:1.0.2
+      image: ghcr.io/educates/extension-packages/kagent:1.1.0
 ```
 
 Most `kagent` commands talk to the kagent controller, by default at
