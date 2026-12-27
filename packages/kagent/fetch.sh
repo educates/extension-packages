@@ -8,11 +8,11 @@ version=$(manifest_version)
 release=https://github.com/kagent-dev/kagent/releases/download/v$version
 
 download "$release/kagent-linux-amd64" \
-  72f0a3554eab349298ea7214b6910767fcc9f94fcf9450168bd02697cf7ec036 \
+  62390a7f92d5bcb7ac4f803dfe2fa71753a27879702845c1b37b09757d7e5829 \
   "$DOWNLOADS/kagent-linux-amd64"
 install_file "$DOWNLOADS/kagent-linux-amd64" linux-amd64/bin/kagent 0755
 
 download "$release/kagent-linux-arm64" \
-  a509191fa43f3ddf7f3174829f4af7be2206685bb1594e20267e3b4f5f5dcec6 \
+  b79e22070963a4d802422e72c3cac191682e389ab446a5582d3906e626cb7415 \
   "$DOWNLOADS/kagent-linux-arm64"
 install_file "$DOWNLOADS/kagent-linux-arm64" linux-arm64/bin/kagent 0755
